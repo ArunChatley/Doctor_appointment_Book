@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.doctorappointment.doctor.doctorappointment">
 
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -11,13 +13,15 @@
         android:theme="@style/MyStyle">
         <activity android:name=".doctor_home.MainActivity">
         </activity>
-        <activity android:name=".login_page.LoginActivity" />
-        <activity android:name=".sign_up.SignUpActivity" >
+        <activity android:name=".login_page.LoginActivity" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+        <activity android:name=".sign_up.SignUpActivity" >
+
         </activity>
         <activity android:name=".splash_screen.SplashScreenActivity" />
         <activity android:name=".doctor_Profile.DoctorProfileActivity" />
