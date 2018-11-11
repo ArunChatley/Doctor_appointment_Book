@@ -201,7 +201,8 @@
                 android:text="Back"
                 android:textAllCaps="false"
                 android:textColor="@color/md_white_1000"
-                android:textSize="20dp" />
+                android:textSize="20dp"
+                android:visibility="gone"/>
 
         </LinearLayout>
     </ScrollView>

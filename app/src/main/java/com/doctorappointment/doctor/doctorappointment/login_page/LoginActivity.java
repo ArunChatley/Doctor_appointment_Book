@@ -3,7 +3,6 @@ package com.doctorappointment.doctor.doctorappointment.login_page;
 import android.content.Intent;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.RadioButton;
@@ -12,8 +11,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.doctorappointment.doctor.doctorappointment.R;
+import com.doctorappointment.doctor.doctorappointment.doctor_home.DoctorHomeActivity;
+import com.doctorappointment.doctor.doctorappointment.doctor_sign_up.DoctorSignUpActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_home.PatientHomeActivity;
-import com.doctorappointment.doctor.doctorappointment.sign_up.SignUpActivity;
+import com.doctorappointment.doctor.doctorappointment.patient_sign_up.PatientSignUpActivity;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -44,7 +45,8 @@ public class LoginActivity extends AppCompatActivity {
             public void onClick(View view) {
 
                 if (radio_doctor.isChecked()) {
-                    Toast.makeText(LoginActivity.this, "Doctor Panel is under Construction", Toast.LENGTH_SHORT).show();
+                   startActivity(new Intent(LoginActivity.this, DoctorHomeActivity.class));
+                   finish();
                 } else if (radio_patient.isChecked()) {
                     startActivity(new Intent(LoginActivity.this, PatientHomeActivity.class));
                     finish();
@@ -72,9 +74,10 @@ public class LoginActivity extends AppCompatActivity {
             public void onClick(View view) {
 
                 if (radio_doctor.isChecked()) {
-                    Toast.makeText(LoginActivity.this, "Doctor Panel is under Construction", Toast.LENGTH_SHORT).show();
+                    startActivity(new Intent(LoginActivity.this, DoctorSignUpActivity.class));
+                    finish();
                 } else if (radio_patient.isChecked()) {
-                    startActivity(new Intent(LoginActivity.this, SignUpActivity.class));
+                    startActivity(new Intent(LoginActivity.this, PatientSignUpActivity.class));
                     finish();
                 } else {
                     Toast.makeText(LoginActivity.this, "Please Select Are You are SignUP As Doctor or Pateint", Toast.LENGTH_SHORT).show();

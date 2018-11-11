@@ -23,21 +23,20 @@
         android:src="@drawable/gentalman" />
 
     <TextView
-
+        android:id="@+id/navhead_patient_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Rohan Kumar"
+        android:text="Patient Name"
         android:textSize="17sp"
         android:layout_marginLeft="@dimen/activity_horizontal_margin"
         android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
 
     <TextView
-        android:id="@+id/textView_email"
+        android:id="@+id/navhead_patient_email"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Rohankumar123@gmail.com"
+        android:text="PatientMail123@gmail.com"
         android:layout_marginLeft="@dimen/activity_horizontal_margin"
         android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
-
 
 </LinearLayout>
