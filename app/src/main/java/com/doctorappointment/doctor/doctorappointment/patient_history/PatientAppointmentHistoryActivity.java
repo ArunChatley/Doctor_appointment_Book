@@ -5,11 +5,13 @@ import android.os.Bundle;
 
 import com.doctorappointment.doctor.doctorappointment.R;
 
-public class PatientHistoryActivity extends AppCompatActivity {
+public class PatientAppointmentHistoryActivity extends AppCompatActivity {
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_patient_history);
+        setContentView(R.layout.activity_patient_appointment_history);
     }
 }

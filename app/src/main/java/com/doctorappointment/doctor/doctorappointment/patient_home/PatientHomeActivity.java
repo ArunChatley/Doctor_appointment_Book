@@ -1,5 +1,7 @@
 package com.doctorappointment.doctor.doctorappointment.patient_home;
 
+import android.content.Intent;
+import android.support.design.widget.NavigationView;
 import android.support.v4.view.GravityCompat;
 import android.support.v4.widget.DrawerLayout;
 import android.support.v7.app.ActionBar;
@@ -8,8 +10,15 @@ import android.os.Bundle;
 import android.support.v7.widget.Toolbar;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.Toast;
 
 import com.doctorappointment.doctor.doctorappointment.R;
+import com.doctorappointment.doctor.doctorappointment.login_page.LoginActivity;
+import com.doctorappointment.doctor.doctorappointment.patient_appointment.PatientAppointmentActivity;
+import com.doctorappointment.doctor.doctorappointment.patient_profile.PatientProfileActivity;
+
+import de.hdodenhof.circleimageview.CircleImageView;
 
 public class PatientHomeActivity extends AppCompatActivity {
 
@@ -20,8 +29,10 @@ public class PatientHomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_patient_home);
 
-        Toolbar toolbar = findViewById(R.id.toolbar_patient_home);
         mDrawerLayout = findViewById(R.id.drawer_layout);
+        NavigationView navigationView = findViewById(R.id.nav_view);
+
+        Toolbar toolbar = findViewById(R.id.toolbar_patient_home);
         setSupportActionBar(toolbar);
         ActionBar actionbar = getSupportActionBar();
         actionbar.setDisplayHomeAsUpEnabled(true);
@@ -50,19 +61,70 @@ public class PatientHomeActivity extends AppCompatActivity {
                     }
                 }
         );
+
+        navigationView.setNavigationItemSelectedListener(
+                new NavigationView.OnNavigationItemSelectedListener() {
+                    @Override
+                    public boolean onNavigationItemSelected(MenuItem menuItem) {
+
+//menuItem.setChecked(true); // it is for when nav drawer item is checked and it shows by changing colour
+                        switch (menuItem.getItemId()) {
+
+                            case R.id.nav_home:
+                                Toast.makeText(PatientHomeActivity.this, "This is Home Page", Toast.LENGTH_SHORT).show();
+                                mDrawerLayout.closeDrawers();
+                                return true;
+
+                            case R.id.nav_about_us:
+                                Toast.makeText(PatientHomeActivity.this, "nav_about_us", Toast.LENGTH_SHORT).show();
+                                mDrawerLayout.closeDrawers();
+                                return true;
+
+                            case R.id.nav_patient_profile:
+                                startActivity(new Intent(PatientHomeActivity.this, PatientProfileActivity.class));
+                                mDrawerLayout.closeDrawers();
+                                return true;
+
+                            case R.id.nav_patient_appointment_History:
+                                startActivity(new Intent(PatientHomeActivity.this, PatientAppointmentActivity.class));
+                                mDrawerLayout.closeDrawers();
+                                return true;
+
+                            case R.id.nav_share:
+                                Toast.makeText(PatientHomeActivity.this, "nav_share", Toast.LENGTH_SHORT).show();
+                                mDrawerLayout.closeDrawers();
+                                return true;
+
+                            case R.id.nav_Logout:
+                                Toast.makeText(PatientHomeActivity.this, "Log Out", Toast.LENGTH_SHORT).show();
+                                mDrawerLayout.closeDrawers();
+                                startActivity(new Intent(PatientHomeActivity.this, LoginActivity.class));
+                                finish();
+                                return true;
+                        }
+
+                        return true;
+                    }
+                });
+
+
+        View headerView = navigationView.getHeaderView(0);
+        CircleImageView img_profile_nav = headerView.findViewById(R.id.img_profile_nav);
+//        Bundle bundle = getIntent().getExtras();
+//        user_Name = bundle.getString("UserId");
+//        navheader_textview.setText(user_Name);
+
+
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
-
             case android.R.id.home:
                 mDrawerLayout.openDrawer(GravityCompat.START);
                 return true;
-
         }
         return super.onOptionsItemSelected(item);
     }
-
 
 }

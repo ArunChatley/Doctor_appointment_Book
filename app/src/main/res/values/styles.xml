@@ -33,5 +33,22 @@
 
     </style>
 
+    <style name="RadioButtonStyle" parent="Theme.AppCompat.Light.NoActionBar">
+    <item name="colorPrimary">@color/md_red_600</item>
+    <item name="colorPrimaryDark">@color/md_red_800</item>
+    <item name="colorAccent">@color/md_white_1000</item>
+    <item name="android:textColor">@color/md_white_1000</item>
+    <item name="android:textColorHint">@color/md_white_1000</item>
+    <item name="android:itemBackground">@color/md_red_600</item>
+    <item name="android:textColorSecondary">@color/md_white_1000</item>
+    <item name="windowActionBar">false</item>
+    </style>
+
+    <style name="AlertDialogStyle" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorAccent">@color/md_red_600</item>
+        <item name="android:textColor">@color/md_black_1000</item>
+        <item name="android:textColorPrimary">@color/md_black_1000</item>
+    </style>
+
 
 </resources>

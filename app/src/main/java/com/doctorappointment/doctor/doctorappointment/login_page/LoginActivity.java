@@ -6,6 +6,8 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -17,11 +19,19 @@ public class LoginActivity extends AppCompatActivity {
 
     private TextView login_password, login_email, signup_textView;
     private Button login_btn;
+    private RadioGroup radio_group;
+    private RadioButton radio_doctor, radio_patient;
+    private View view;
+    private int id;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+
+        radio_group = findViewById(R.id.radio_group);
+        radio_doctor = findViewById(R.id.radio_doctor);
+        radio_patient = findViewById(R.id.radio_patient);
 
         login_password = findViewById(R.id.login_password);
         login_email = findViewById(R.id.login_email);
@@ -32,19 +42,46 @@ public class LoginActivity extends AppCompatActivity {
         login_btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(LoginActivity.this, PatientHomeActivity.class));
-                finish();
+
+                if (radio_doctor.isChecked()) {
+                    Toast.makeText(LoginActivity.this, "Doctor Panel is under Construction", Toast.LENGTH_SHORT).show();
+                } else if (radio_patient.isChecked()) {
+                    startActivity(new Intent(LoginActivity.this, PatientHomeActivity.class));
+                    finish();
+                } else {
+                    Toast.makeText(LoginActivity.this, "Please Select Are You Login As Doctor or Pateint", Toast.LENGTH_SHORT).show();
+                }
             }
         });
+
+
+//
+//            if (email_str.isEmpty()) {
+//
+//                email_et.setError("Please Enter Valid Email");
+//            } else if (pass_str.isEmpty()) {
+//
+//                pass_et.setError("Please Enter Valid Password");
+//            } else {
+//                if (!email_str.isEmpty() && !pass_str.isEmpty()) {
+//
+//                           }
 
         signup_textView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(LoginActivity.this, SignUpActivity.class));
-                finish();
 
+                if (radio_doctor.isChecked()) {
+                    Toast.makeText(LoginActivity.this, "Doctor Panel is under Construction", Toast.LENGTH_SHORT).show();
+                } else if (radio_patient.isChecked()) {
+                    startActivity(new Intent(LoginActivity.this, SignUpActivity.class));
+                    finish();
+                } else {
+                    Toast.makeText(LoginActivity.this, "Please Select Are You are SignUP As Doctor or Pateint", Toast.LENGTH_SHORT).show();
+                }
             }
         });
+
 
     }
 }

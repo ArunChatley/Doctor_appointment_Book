@@ -7,6 +7,7 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
     android:id="@+id/drawer_layout"
+    tools:openDrawer="start"
     tools:context=".patient_home.PatientHomeActivity">
 
     <LinearLayout
@@ -31,6 +32,8 @@
         android:fitsSystemWindows="true"
         android:theme="@style/AppTheme"
         app:headerLayout="@layout/nav_header_main"
-        app:menu="@menu/activity_main_drawer" />
+        app:menu="@menu/activity_main_drawer"
+        app:itemIconTint="@color/md_grey_700"
+        app:itemTextColor="@color/md_grey_700"/>
 
 </android.support.v4.widget.DrawerLayout>

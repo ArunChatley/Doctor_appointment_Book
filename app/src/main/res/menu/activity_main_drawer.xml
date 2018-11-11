@@ -3,31 +3,54 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:showIn="navigation_view">
 
+    <group android:checkableBehavior="single" >
+
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/homeicon"
         android:title="Home" />
 
     <item
-        android:id="@+id/nav_History"
-        android:icon="@drawable/historyicon"
-        android:title="History" />
+        android:id="@+id/nav_about_us"
+        android:icon="@drawable/about_us"
+        android:title="About Us" />
+
+    <item android:title="Services">
+        <menu>
     <item
-        android:id="@+id/nav_Notifications"
-        android:icon="@drawable/notificationicon"
-        android:title="Notifications" />
+        android:id="@+id/nav_patient_profile"
+        android:icon="@drawable/profile"
+        android:title="Patient Profile" />
 
     <item
-        android:id="@+id/nav_setting"
-        android:icon="@drawable/settingicon"
-        android:title="Settings" />
+        android:id="@+id/nav_patient_appointment_History"
+        android:icon="@drawable/historyicon"
+        android:title="Appointment History" />
+
+        </menu>
+    </item>
+    </group>
+
+    <group android:checkableBehavior="single" >
+    <item android:title="Communicate">
+        <menu>
     <item
-        android:id="@+id/nav_Help"
-        android:icon="@drawable/helpicon"
-        android:title="Help" />
+        android:id="@+id/nav_share"
+        android:icon="@drawable/share"
+        android:title="Share" />
+        </menu>
+    </item>
+    </group>
+
+    <group android:checkableBehavior="single" >
+        <item android:title="Log Out">
+            <menu>
     <item
         android:id="@+id/nav_Logout"
         android:icon="@drawable/logouticon"
-        android:title="Logout" />
+        android:title="Log Out" />
+            </menu>
+        </item>
+    </group>
 
 </menu>

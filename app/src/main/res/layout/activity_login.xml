@@ -27,21 +27,61 @@
         android:textSize="30sp"
         android:textStyle="bold" />
 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Login As : "
+        android:layout_marginLeft="8dp"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="60dp"/>
+
+    <RadioGroup
+        android:id="@+id/radio_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:theme="@style/Style"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/radio_doctor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Doctor"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:textColor="@color/md_white_1000"
+            android:layout_weight="1"/>
+
+        <RadioButton
+            android:id="@+id/radio_patient"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:text="Patient"
+            android:textColor="@color/md_white_1000"
+            android:layout_weight="1"/>
+
+    </RadioGroup>
+
     <android.support.design.widget.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:theme="@style/Style"
-        android:layout_marginTop="50dp">
+        android:layout_marginTop="10dp">
 
         <android.support.design.widget.TextInputEditText
             android:id="@+id/login_email"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="50dp"
+            android:layout_marginTop="20dp"
             android:layout_marginLeft="8dp"
             android:layout_marginRight="8dp"
             android:maxLength="25"
             android:hint="Email"
+            android:textColor="@color/md_white_1000"
             android:inputType="textPersonName" />
     </android.support.design.widget.TextInputLayout>
 
@@ -50,6 +90,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:theme="@style/Style"
+        app:passwordToggleTint="@color/md_white_1000"
         app:passwordToggleEnabled="true">
 
         <android.support.design.widget.TextInputEditText
@@ -62,6 +103,7 @@
             android:layout_marginEnd="10dp"
             android:layout_marginStart="10dp"
             android:hint="Password"
+            android:textColor="@color/md_white_1000"
             android:textColorHint="@color/md_white_1000"
             android:inputType="textPassword"
             android:maxLength="25" />

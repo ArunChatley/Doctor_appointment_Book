@@ -11,7 +11,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/MyStyle">
-        <activity android:name=".doctor_home.MainActivity">
+        <activity android:name=".doctor_home.DoctorHomeActivity">
         </activity>
         <activity android:name=".login_page.LoginActivity" >
             <intent-filter>
@@ -24,12 +24,16 @@
 
         </activity>
         <activity android:name=".splash_screen.SplashScreenActivity" />
-        <activity android:name=".doctor_Profile.DoctorProfileActivity" />
+        <activity android:name=".doctor_Profile.DoctorProfileActivity" >
+
+        </activity>
         <activity android:name=".doctor_history.DoctorHistoryActivity" />
         <activity android:name=".patient_home.PatientHomeActivity" />
         <activity android:name=".patient_profile.PatientProfileActivity" />
-        <activity android:name=".patient_appointment.PatientAppointmentActivity" />
-        <activity android:name=".patient_history.PatientHistoryActivity" />
+        <activity android:name=".patient_appointment.PatientAppointmentActivity" >
+
+        </activity>
+        <activity android:name=".patient_history.PatientAppointmentHistoryActivity" />
     </application>
 
 </manifest>
