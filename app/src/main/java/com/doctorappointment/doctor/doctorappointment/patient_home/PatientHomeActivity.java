@@ -13,6 +13,7 @@ import android.support.v7.widget.Toolbar;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import com.doctorappointment.doctor.doctorappointment.R;
@@ -20,12 +21,15 @@ import com.doctorappointment.doctor.doctorappointment.login_page.LoginActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_appointment.PatientAppointmentActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_profile.PatientProfileActivity;
 
+import java.util.ArrayList;
+
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class PatientHomeActivity extends AppCompatActivity {
 
     private DrawerLayout mDrawerLayout;
     private RecyclerView patient_home_recyclerView;
+    private ArrayList<PatientHomeModel> arrayList;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,10 +39,7 @@ public class PatientHomeActivity extends AppCompatActivity {
         mDrawerLayout = findViewById(R.id.drawer_layout);
         patient_home_recyclerView=findViewById(R.id.patient_home_recyclerView);
 
-        PatientHomeAdapter homeAdapter=new PatientHomeAdapter();
-        LinearLayoutManager linearLayoutManager=new LinearLayoutManager(PatientHomeActivity.this);
-        linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-        patient_home_recyclerView.setAdapter(homeAdapter);
+
 
         NavigationView navigationView = findViewById(R.id.nav_view);
 
@@ -125,6 +126,62 @@ public class PatientHomeActivity extends AppCompatActivity {
 //        navheader_textview.setText(user_Name);
 
 
+        PatientHomeAdapter homeAdapter = new PatientHomeAdapter(getHome(),PatientHomeActivity.this);
+        patient_home_recyclerView.setLayoutManager(new LinearLayoutManager(PatientHomeActivity.this,
+                LinearLayout.VERTICAL,false));
+        patient_home_recyclerView.setAdapter(homeAdapter);
+
+
+
+    }
+
+    private ArrayList<PatientHomeModel> getHome() {
+        arrayList =new ArrayList<PatientHomeModel>();
+
+        PatientHomeModel model=new PatientHomeModel("Insulin resistance and Type 2diabetes are one and the same thing.True and false?Take......",
+                "Dr.Thrivikram...S","Diabetologist","Know More About Insulin \n" +
+                "Resistance!","1056 people took this quiz",R.drawable.gentalman,
+                R.drawable.blood_test);
+
+        PatientHomeModel model1=new PatientHomeModel("Insulin resistance and Type 2diabetes are one and the same thing.True and false?Take......",
+                "Dr.Thrivikram...S","Diabetologist","Know More About Insulin \n" +
+                "Resistance!","1056 people took this quiz",R.drawable.gentalman,
+                R.drawable.blood_test);
+
+        PatientHomeModel model2=new PatientHomeModel("Insulin resistance and Type 2diabetes are one and the same thing.True and false?Take......",
+                "Dr.Thrivikram...S","Diabetologist","Know More About Insulin \n" +
+                "Resistance!","1056 people took this quiz",R.drawable.gentalman,
+                R.drawable.blood_test);
+
+        PatientHomeModel model3=new PatientHomeModel("Insulin resistance and Type 2diabetes are one and the same thing.True and false?Take......",
+                "Dr.Thrivikram...S","Diabetologist","Know More About Insulin \n" +
+                "Resistance!","1056 people took this quiz",R.drawable.gentalman,
+                R.drawable.blood_test);
+
+        PatientHomeModel model4=new PatientHomeModel("Insulin resistance and Type 2diabetes are one and the same thing.True and false?Take......",
+                "Dr.Thrivikram...S","Diabetologist","Know More About Insulin \n" +
+                "Resistance!","1056 people took this quiz",R.drawable.gentalman,
+                R.drawable.blood_test);
+
+        PatientHomeModel model5=new PatientHomeModel("Insulin resistance and Type 2diabetes are one and the same thing.True and false?Take......",
+                "Dr.Thrivikram...S","Diabetologist","Know More About Insulin \n" +
+                "Resistance!","1056 people took this quiz",R.drawable.gentalman,
+                R.drawable.blood_test);
+
+        PatientHomeModel model6=new PatientHomeModel("Insulin resistance and Type 2diabetes are one and the same thing.True and false?Take......",
+                "Dr.Thrivikram...S","Diabetologist","Know More About Insulin \n" +
+                "Resistance!","1056 people took this quiz",R.drawable.gentalman,
+                R.drawable.blood_test);
+
+        arrayList.add(model);
+        arrayList.add(model1);
+        arrayList.add(model2);
+        arrayList.add(model3);
+        arrayList.add(model4);
+        arrayList.add(model5);
+        arrayList.add(model6);
+
+        return arrayList;
     }
 
     @Override
@@ -136,5 +193,7 @@ public class PatientHomeActivity extends AppCompatActivity {
         }
         return super.onOptionsItemSelected(item);
     }
+
+
 
 }
