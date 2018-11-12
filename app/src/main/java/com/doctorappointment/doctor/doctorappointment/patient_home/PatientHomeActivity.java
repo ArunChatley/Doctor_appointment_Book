@@ -7,6 +7,8 @@ import android.support.v4.widget.DrawerLayout;
 import android.support.v7.app.ActionBar;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.support.v7.widget.LinearLayoutManager;
+import android.support.v7.widget.RecyclerView;
 import android.support.v7.widget.Toolbar;
 import android.view.MenuItem;
 import android.view.View;
@@ -23,6 +25,7 @@ import de.hdodenhof.circleimageview.CircleImageView;
 public class PatientHomeActivity extends AppCompatActivity {
 
     private DrawerLayout mDrawerLayout;
+    private RecyclerView patient_home_recyclerView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +33,13 @@ public class PatientHomeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_patient_home);
 
         mDrawerLayout = findViewById(R.id.drawer_layout);
+        patient_home_recyclerView=findViewById(R.id.patient_home_recyclerView);
+
+        PatientHomeAdapter homeAdapter=new PatientHomeAdapter();
+        LinearLayoutManager linearLayoutManager=new LinearLayoutManager(PatientHomeActivity.this);
+        linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+        patient_home_recyclerView.setAdapter(homeAdapter);
+
         NavigationView navigationView = findViewById(R.id.nav_view);
 
         Toolbar toolbar = findViewById(R.id.toolbar_patient_home);
