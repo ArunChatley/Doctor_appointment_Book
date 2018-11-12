@@ -78,7 +78,24 @@ public class AppointmentAdapter extends RecyclerView.Adapter<AppointmentAdapter.
         myViewHolder.button_book.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(context, "Book Button Clicked", Toast.LENGTH_SHORT).show();
+
+                aBuilder=new AlertDialog.Builder(context,R.style.AlertDialogStyle);
+                aBuilder.setMessage("Do you really want to book appointment then proceed");
+                aBuilder.setCancelable(false);
+                aBuilder.setPositiveButton("Book", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialogInterface, int i) {
+                        Toast.makeText(context, "Your appointment has booked successfully\nOur doctor will contact you soon", Toast.LENGTH_SHORT).show();
+                    }
+                });
+                aBuilder.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialogInterface, int i) {
+                        dialogInterface.dismiss();
+                    }
+                });
+                aBuilder.show();
+
             }
         });
 

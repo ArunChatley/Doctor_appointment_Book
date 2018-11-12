@@ -25,7 +25,7 @@
     <item
         android:id="@+id/nav_patient_appointment_History"
         android:icon="@drawable/historyicon"
-        android:title="Appointment History" />
+        android:title="Book Appointment" />
 
         </menu>
     </item>
