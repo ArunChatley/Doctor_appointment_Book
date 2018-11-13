@@ -3,6 +3,7 @@ package com.doctorappointment.doctor.doctorappointment.login_page;
 import android.content.Intent;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
 import android.widget.RadioButton;
@@ -10,6 +11,8 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.basgeekball.awesomevalidation.AwesomeValidation;
+import com.basgeekball.awesomevalidation.ValidationStyle;
 import com.doctorappointment.doctor.doctorappointment.R;
 import com.doctorappointment.doctor.doctorappointment.doctor_home.DoctorHomeActivity;
 import com.doctorappointment.doctor.doctorappointment.doctor_sign_up.DoctorSignUpActivity;
@@ -24,6 +27,8 @@ public class LoginActivity extends AppCompatActivity {
     private RadioButton radio_doctor, radio_patient;
     private View view;
     private int id;
+    private String email_str, password_str;
+    private AwesomeValidation awesomeValidation;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,21 +43,14 @@ public class LoginActivity extends AppCompatActivity {
         login_email = findViewById(R.id.login_email);
         login_btn = findViewById(R.id.login_btn);
         signup_textView = findViewById(R.id.signup_textView);
+        awesomeValidation = new AwesomeValidation(ValidationStyle.BASIC);
 
 
         login_btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                loginData();
 
-                if (radio_doctor.isChecked()) {
-                   startActivity(new Intent(LoginActivity.this, DoctorHomeActivity.class));
-                   finish();
-                } else if (radio_patient.isChecked()) {
-                    startActivity(new Intent(LoginActivity.this, PatientHomeActivity.class));
-                    finish();
-                } else {
-                    Toast.makeText(LoginActivity.this, "Please Select Are You Login As Doctor or Pateint", Toast.LENGTH_SHORT).show();
-                }
             }
         });
 
@@ -85,6 +83,39 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
+
+    }
+
+    private void loginData() {
+        if (radio_doctor.isChecked()) {
+
+            email_str = login_email.getText().toString();
+            password_str = login_password.getText().toString();
+
+            awesomeValidation.addValidation(LoginActivity.this, R.id.login_email, Patterns.EMAIL_ADDRESS, R.string.emailerror);
+
+            if (awesomeValidation.validate() && !password_str.isEmpty()) {
+                startActivity(new Intent(LoginActivity.this, DoctorHomeActivity.class));
+                finish();
+            }
+
+        } else if (radio_patient.isChecked()) {
+
+            email_str = login_email.getText().toString();
+            password_str = login_password.getText().toString();
+
+            awesomeValidation.addValidation(LoginActivity.this, R.id.login_email, Patterns.EMAIL_ADDRESS, R.string.emailerror);
+
+            if (awesomeValidation.validate() && !password_str.isEmpty()) {
+                startActivity(new Intent(LoginActivity.this, PatientHomeActivity.class));
+                finish();
+            } else if (password_str.isEmpty()) {
+                Toast.makeText(this, "Enter a valid password", Toast.LENGTH_SHORT).show();
+            }
+
+        } else {
+            Toast.makeText(LoginActivity.this, "Please Select Are You Login As Doctor or Pateint", Toast.LENGTH_SHORT).show();
+        }
 
     }
 }

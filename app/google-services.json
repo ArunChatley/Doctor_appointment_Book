@@ -1,0 +1,42 @@
+{
+  "project_info": {
+    "project_number": "1061423554906",
+    "firebase_url": "https://doctorappointment-9b854.firebaseio.com",
+    "project_id": "doctorappointment-9b854",
+    "storage_bucket": "doctorappointment-9b854.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1061423554906:android:d52bc34959fa95d0",
+        "android_client_info": {
+          "package_name": "com.doctorappointment.doctor.doctorappointment"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1061423554906-pk1n6ru4u13bnoqsneucfr99a2a51emj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2_4pxeK2BGAFYTQlVw4db_WogczVmlvo"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

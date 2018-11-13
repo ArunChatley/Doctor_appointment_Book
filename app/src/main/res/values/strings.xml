@@ -5,4 +5,12 @@
     <string name="title_dashboard">Dashboard</string>
     <string name="title_notifications">Notifications</string>
     <string name="title_activity_book_appointment">BookAppointmentActivity</string>
+
+
+    <string name="nameerror">Enter a valid name</string>
+    <string name="city_name">Enter a city name</string>
+    <string name="state">Enter a State name</string>
+    <string name="emailerror">Enter a valid email</string>
+    <string name="mobileerror">Enter a valid mobile number</string>
+
 </resources>
