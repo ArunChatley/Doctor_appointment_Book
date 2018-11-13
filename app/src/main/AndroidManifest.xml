@@ -13,16 +13,16 @@
         android:theme="@style/MyStyle">
         <activity android:name=".doctor_home.DoctorHomeActivity" />
         <activity android:name=".login_page.LoginActivity">
-
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
         <activity android:name=".patient_sign_up.PatientSignUpActivity" />
         <activity android:name=".splash_screen.SplashScreenActivity" />
         <activity android:name=".doctor_Profile.DoctorProfileActivity" />
         <activity android:name=".doctor_history.DoctorHistoryActivity" >
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+
         </activity>
         <activity android:name=".patient_home.PatientHomeActivity" />
         <activity android:name=".patient_profile.PatientProfileActivity" />

@@ -14,6 +14,7 @@ import android.widget.Toast;
 
 import com.doctorappointment.doctor.doctorappointment.R;
 import com.doctorappointment.doctor.doctorappointment.doctor_Profile.DoctorProfileActivity;
+import com.doctorappointment.doctor.doctorappointment.doctor_history.DoctorHistoryActivity;
 import com.doctorappointment.doctor.doctorappointment.login_page.LoginActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_appointment.PatientAppointmentActivity;
 import com.doctorappointment.doctor.doctorappointment.doctor_home.DoctorHomeActivity;
@@ -87,7 +88,7 @@ public class DoctorHomeActivity extends AppCompatActivity {
                                 return true;
 
                             case R.id.nav_patient_History:
-                                Toast.makeText(DoctorHomeActivity.this, "Patient History pending", Toast.LENGTH_SHORT).show();
+                                startActivity(new Intent(DoctorHomeActivity.this,DoctorHistoryActivity.class));
                                 drawer_layout_doctor.closeDrawers();
                                 return true;
 
