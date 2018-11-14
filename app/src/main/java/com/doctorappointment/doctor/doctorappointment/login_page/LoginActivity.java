@@ -1,6 +1,7 @@
 package com.doctorappointment.doctor.doctorappointment.login_page;
 
 import android.content.Intent;
+import android.support.annotation.NonNull;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Patterns;
@@ -18,6 +19,11 @@ import com.doctorappointment.doctor.doctorappointment.doctor_home.DoctorHomeActi
 import com.doctorappointment.doctor.doctorappointment.doctor_sign_up.DoctorSignUpActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_home.PatientHomeActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_sign_up.PatientSignUpActivity;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -29,6 +35,7 @@ public class LoginActivity extends AppCompatActivity {
     private int id;
     private String email_str, password_str;
     private AwesomeValidation awesomeValidation;
+    private FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +52,14 @@ public class LoginActivity extends AppCompatActivity {
         signup_textView = findViewById(R.id.signup_textView);
         awesomeValidation = new AwesomeValidation(ValidationStyle.BASIC);
 
+
+        //Get Firebase auth instance
+        auth = FirebaseAuth.getInstance();
+
+//        if (auth.getCurrentUser() != null) {
+////            startActivity(new Intent(LoginActivity.this, DoctorSignUpActivity.class));
+////            finish();
+//        }
 
         login_btn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -95,8 +110,34 @@ public class LoginActivity extends AppCompatActivity {
             awesomeValidation.addValidation(LoginActivity.this, R.id.login_email, Patterns.EMAIL_ADDRESS, R.string.emailerror);
 
             if (awesomeValidation.validate() && !password_str.isEmpty()) {
-                startActivity(new Intent(LoginActivity.this, DoctorHomeActivity.class));
-                finish();
+
+
+//authenticate user
+                auth.signInWithEmailAndPassword(email_str, password_str)
+                        .addOnCompleteListener(LoginActivity.this, new OnCompleteListener<AuthResult>() {
+                            @Override
+                            public void onComplete(@NonNull Task<AuthResult> task) {
+                                // If sign in fails, display a message to the user. If sign in succeeds
+                                // the auth state listener will be notified and logic to handle the
+                                // signed in user can be handled in the listener.
+//                                progressBar.setVisibility(View.GONE);
+                                if (!task.isSuccessful()) {
+                                    // there was an error
+                                    if (password_str.length() < 6) {
+                                        Toast.makeText(LoginActivity.this, "minimum password length 6 characters", Toast.LENGTH_SHORT).show();
+                                    } else {
+                                        Toast.makeText(LoginActivity.this, "Authentication failed", Toast.LENGTH_SHORT).show();                                    }
+                                } else {
+//                                    FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+//                                    String  UserId=user.getEmail().toString().trim();
+
+                                    startActivity(new Intent(LoginActivity.this, DoctorHomeActivity.class));
+                                    finish();
+                                }
+                            }
+                        });
+            } else if (awesomeValidation.validate() && password_str.isEmpty()) {
+                Toast.makeText(this, "Enter a valid password", Toast.LENGTH_SHORT).show();
             }
 
         } else if (radio_patient.isChecked()) {
@@ -107,12 +148,32 @@ public class LoginActivity extends AppCompatActivity {
             awesomeValidation.addValidation(LoginActivity.this, R.id.login_email, Patterns.EMAIL_ADDRESS, R.string.emailerror);
 
             if (awesomeValidation.validate() && !password_str.isEmpty()) {
-                startActivity(new Intent(LoginActivity.this, PatientHomeActivity.class));
-                finish();
-            } else if (password_str.isEmpty()) {
+
+//authenticate user
+                auth.signInWithEmailAndPassword(email_str, password_str)
+                        .addOnCompleteListener(LoginActivity.this, new OnCompleteListener<AuthResult>() {
+                            @Override
+                            public void onComplete(@NonNull Task<AuthResult> task) {
+                                // If sign in fails, display a message to the user. If sign in succeeds
+                                // the auth state listener will be notified and logic to handle the
+                                // signed in user can be handled in the listener.
+//                                progressBar.setVisibility(View.GONE);
+                                if (!task.isSuccessful()) {
+                                    // there was an error
+                                    if (password_str.length() < 6) {
+                                        Toast.makeText(LoginActivity.this, "minimum password length 6 characters", Toast.LENGTH_SHORT).show();
+                                    } else {
+                                        Toast.makeText(LoginActivity.this, "Authentication failed", Toast.LENGTH_SHORT).show();                                    }
+                                } else {
+                                    startActivity(new Intent(LoginActivity.this, PatientHomeActivity.class));
+                                    finish();
+                                }
+                            }
+                        });
+
+            } else if (awesomeValidation.validate() && password_str.isEmpty()) {
                 Toast.makeText(this, "Enter a valid password", Toast.LENGTH_SHORT).show();
             }
-
         } else {
             Toast.makeText(LoginActivity.this, "Please Select Are You Login As Doctor or Pateint", Toast.LENGTH_SHORT).show();
         }

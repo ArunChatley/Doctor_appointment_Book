@@ -1,6 +1,7 @@
 package com.doctorappointment.doctor.doctorappointment.patient_home;
 
 import android.content.Intent;
+import android.support.annotation.NonNull;
 import android.support.design.widget.NavigationView;
 import android.support.v4.view.GravityCompat;
 import android.support.v4.widget.DrawerLayout;
@@ -20,6 +21,8 @@ import com.doctorappointment.doctor.doctorappointment.R;
 import com.doctorappointment.doctor.doctorappointment.login_page.LoginActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_appointment.PatientAppointmentActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_profile.PatientProfileActivity;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.util.ArrayList;
 
@@ -30,6 +33,10 @@ public class PatientHomeActivity extends AppCompatActivity {
     private DrawerLayout mDrawerLayout;
     private RecyclerView patient_home_recyclerView;
     private ArrayList<PatientHomeModel> arrayList;
+    private FirebaseAuth.AuthStateListener authListener;
+    private FirebaseAuth auth;
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +55,21 @@ public class PatientHomeActivity extends AppCompatActivity {
         ActionBar actionbar = getSupportActionBar();
         actionbar.setDisplayHomeAsUpEnabled(true);
         actionbar.setHomeAsUpIndicator(R.drawable.ic_menu_black_24dp);
+
+        auth = FirebaseAuth.getInstance();
+        final FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+
+        authListener = new FirebaseAuth.AuthStateListener() {
+            @Override
+            public void onAuthStateChanged(@NonNull FirebaseAuth firebaseAuth) {
+                FirebaseUser user = firebaseAuth.getCurrentUser();
+                if (user == null) {
+                    startActivity(new Intent(PatientHomeActivity.this, LoginActivity.class));
+                    finish();
+                }
+            }
+        };
+
 
         mDrawerLayout.addDrawerListener(
                 new DrawerLayout.DrawerListener() {
@@ -86,10 +108,10 @@ public class PatientHomeActivity extends AppCompatActivity {
                                 mDrawerLayout.closeDrawers();
                                 return true;
 
-                            case R.id.nav_about_us:
-                                Toast.makeText(PatientHomeActivity.this, "nav_about_us", Toast.LENGTH_SHORT).show();
-                                mDrawerLayout.closeDrawers();
-                                return true;
+//                            case R.id.nav_about_us:
+//                                Toast.makeText(PatientHomeActivity.this, "nav_about_us", Toast.LENGTH_SHORT).show();
+//                                mDrawerLayout.closeDrawers();
+//                                return true;
 
                             case R.id.nav_patient_profile:
                                 startActivity(new Intent(PatientHomeActivity.this, PatientProfileActivity.class));
@@ -101,16 +123,17 @@ public class PatientHomeActivity extends AppCompatActivity {
                                 mDrawerLayout.closeDrawers();
                                 return true;
 
-                            case R.id.nav_share:
-                                Toast.makeText(PatientHomeActivity.this, "nav_share", Toast.LENGTH_SHORT).show();
-                                mDrawerLayout.closeDrawers();
-                                return true;
+//                            case R.id.nav_share:
+//                                Toast.makeText(PatientHomeActivity.this, "nav_share", Toast.LENGTH_SHORT).show();
+//                                mDrawerLayout.closeDrawers();
+//                                return true;
 
                             case R.id.nav_Logout:
                                 Toast.makeText(PatientHomeActivity.this, "Log Out", Toast.LENGTH_SHORT).show();
                                 mDrawerLayout.closeDrawers();
-                                startActivity(new Intent(PatientHomeActivity.this, LoginActivity.class));
-                                finish();
+                                signOut();
+//                                startActivity(new Intent(PatientHomeActivity.this, LoginActivity.class));
+//                                finish();
                                 return true;
                         }
 
@@ -130,8 +153,6 @@ public class PatientHomeActivity extends AppCompatActivity {
         patient_home_recyclerView.setLayoutManager(new LinearLayoutManager(PatientHomeActivity.this,
                 LinearLayout.VERTICAL,false));
         patient_home_recyclerView.setAdapter(homeAdapter);
-
-
 
     }
 
@@ -192,6 +213,14 @@ public class PatientHomeActivity extends AppCompatActivity {
                 return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+    private void signOut() {
+//        progressBar_MainActivity.setVisibility(View.GONE);
+        auth.signOut();
+        startActivity(new Intent(PatientHomeActivity.this,LoginActivity.class));
+        finish();
+
+
     }
 
 

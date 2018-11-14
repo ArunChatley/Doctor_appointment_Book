@@ -38,7 +38,6 @@ public class AppointmentAdapter extends RecyclerView.Adapter<AppointmentAdapter.
 
         View view=layoutInflater.inflate(R.layout.appointment_book_view,null,false);
         AppointmentAdapter.MyViewHolder myViewHolder=new AppointmentAdapter.MyViewHolder(view);
-
         return myViewHolder;
     }
 

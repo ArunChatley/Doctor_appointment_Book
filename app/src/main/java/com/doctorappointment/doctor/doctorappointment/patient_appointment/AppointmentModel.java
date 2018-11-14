@@ -8,6 +8,8 @@ public class AppointmentModel {
     public AppointmentModel() {
     }
 
+
+
     public AppointmentModel(String doctor_name, String doctor_education, String doctor_experience, int doctor_image) {
         this.doctor_name = doctor_name;
         this.doctor_education = doctor_education;

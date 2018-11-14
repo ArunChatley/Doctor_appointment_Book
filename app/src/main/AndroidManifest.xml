@@ -29,7 +29,6 @@
         <activity android:name=".patient_appointment.PatientAppointmentActivity" />
         <activity android:name=".patient_history.PatientAppointmentHistoryActivity" />
         <activity android:name=".doctor_sign_up.DoctorSignUpActivity" />
-        <activity android:name=".book_appointment.BookAppointmentActivity"></activity>
     </application>
 
 </manifest>

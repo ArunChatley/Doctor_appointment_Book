@@ -9,6 +9,14 @@ public class DoctorHistoryModel {
     public DoctorHistoryModel() {
     }
 
+    public DoctorHistoryModel(String patient_name, String patient_contact, String patient_email, String patient_age, String patient_city) {
+        this.patient_name = patient_name;
+        this.patient_contact = patient_contact;
+        this.patient_email = patient_email;
+        this.patient_age = patient_age;
+        this.patient_city = patient_city;
+    }
+
     public DoctorHistoryModel(int imageView_doctorHistory, String patient_name, String patient_contact, String patient_email, String patient_age, String patient_city) {
         this.imageView_doctorHistory = imageView_doctorHistory;
         this.patient_name = patient_name;

@@ -1,6 +1,7 @@
 package com.doctorappointment.doctor.doctorappointment.doctor_home;
 
 import android.content.Intent;
+import android.support.annotation.NonNull;
 import android.support.design.widget.NavigationView;
 import android.support.v4.view.GravityCompat;
 import android.support.v4.widget.DrawerLayout;
@@ -18,13 +19,18 @@ import com.doctorappointment.doctor.doctorappointment.doctor_history.DoctorHisto
 import com.doctorappointment.doctor.doctorappointment.login_page.LoginActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_appointment.PatientAppointmentActivity;
 import com.doctorappointment.doctor.doctorappointment.doctor_home.DoctorHomeActivity;
+import com.doctorappointment.doctor.doctorappointment.patient_home.PatientHomeActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_profile.PatientProfileActivity;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class DoctorHomeActivity extends AppCompatActivity {
 
     private DrawerLayout drawer_layout_doctor;
+    private FirebaseAuth.AuthStateListener authListener;
+    private FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,6 +45,20 @@ public class DoctorHomeActivity extends AppCompatActivity {
         ActionBar actionbar = getSupportActionBar();
         actionbar.setDisplayHomeAsUpEnabled(true);
         actionbar.setHomeAsUpIndicator(R.drawable.ic_menu_black_24dp);
+
+        auth = FirebaseAuth.getInstance();
+        final FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+
+        authListener = new FirebaseAuth.AuthStateListener() {
+            @Override
+            public void onAuthStateChanged(@NonNull FirebaseAuth firebaseAuth) {
+                FirebaseUser user = firebaseAuth.getCurrentUser();
+                if (user == null) {
+                    startActivity(new Intent(DoctorHomeActivity.this, LoginActivity.class));
+                    finish();
+                }
+            }
+        };
 
         drawer_layout_doctor.addDrawerListener(
                 new DrawerLayout.DrawerListener() {
@@ -77,10 +97,10 @@ public class DoctorHomeActivity extends AppCompatActivity {
                                 drawer_layout_doctor.closeDrawers();
                                 return true;
 
-                            case R.id.nav_about_us:
-                                Toast.makeText(DoctorHomeActivity.this, "nav_about_us", Toast.LENGTH_SHORT).show();
-                                drawer_layout_doctor.closeDrawers();
-                                return true;
+//                            case R.id.nav_about_us:
+//                                Toast.makeText(DoctorHomeActivity.this, "nav_about_us", Toast.LENGTH_SHORT).show();
+//                                drawer_layout_doctor.closeDrawers();
+//                                return true;
 
                             case R.id.nav_doctor_profile:
                                 startActivity(new Intent(DoctorHomeActivity.this, DoctorProfileActivity.class));
@@ -88,20 +108,19 @@ public class DoctorHomeActivity extends AppCompatActivity {
                                 return true;
 
                             case R.id.nav_patient_History:
-                                startActivity(new Intent(DoctorHomeActivity.this,DoctorHistoryActivity.class));
+                                startActivity(new Intent(DoctorHomeActivity.this, DoctorHistoryActivity.class));
                                 drawer_layout_doctor.closeDrawers();
                                 return true;
 
-                            case R.id.nav_share:
-                                Toast.makeText(DoctorHomeActivity.this, "nav_share", Toast.LENGTH_SHORT).show();
-                                drawer_layout_doctor.closeDrawers();
-                                return true;
+//                            case R.id.nav_share:
+//                                Toast.makeText(DoctorHomeActivity.this, "nav_share", Toast.LENGTH_SHORT).show();
+//                                drawer_layout_doctor.closeDrawers();
+//                                return true;
 
                             case R.id.nav_Logout:
                                 Toast.makeText(DoctorHomeActivity.this, "Log Out", Toast.LENGTH_SHORT).show();
                                 drawer_layout_doctor.closeDrawers();
-                                startActivity(new Intent(DoctorHomeActivity.this, LoginActivity.class));
-                                finish();
+                                signOut();
                                 return true;
                         }
 
@@ -124,5 +143,14 @@ public class DoctorHomeActivity extends AppCompatActivity {
                 return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void signOut() {
+//        progressBar_MainActivity.setVisibility(View.GONE);
+        auth.signOut();
+        startActivity(new Intent(DoctorHomeActivity.this, LoginActivity.class));
+        finish();
+
+
     }
 }

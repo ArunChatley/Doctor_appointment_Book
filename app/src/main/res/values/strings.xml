@@ -12,5 +12,7 @@
     <string name="state">Enter a State name</string>
     <string name="emailerror">Enter a valid email</string>
     <string name="mobileerror">Enter a valid mobile number</string>
+    <string name="qualification">Enter a valid qualification</string>
+    <string name="specialze">Enter a valid specialze</string>
 
 </resources>
