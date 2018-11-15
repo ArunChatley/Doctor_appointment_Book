@@ -116,7 +116,7 @@
             android:layout_marginTop="20dp"
             android:hint="Write your Qualification :"
             android:inputType="textPersonName"
-            android:maxLength="20"
+            android:maxLength="30"
             android:maxLines="1"
             android:textColor="@color/md_white_1000" />
     </android.support.design.widget.TextInputLayout>

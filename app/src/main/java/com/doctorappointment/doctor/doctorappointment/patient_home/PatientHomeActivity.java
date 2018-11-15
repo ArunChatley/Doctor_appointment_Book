@@ -1,5 +1,6 @@
 package com.doctorappointment.doctor.doctorappointment.patient_home;
 
+import android.app.ProgressDialog;
 import android.content.Intent;
 import android.support.annotation.NonNull;
 import android.support.design.widget.NavigationView;
@@ -15,14 +16,21 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.doctorappointment.doctor.doctorappointment.R;
 import com.doctorappointment.doctor.doctorappointment.login_page.LoginActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_appointment.PatientAppointmentActivity;
 import com.doctorappointment.doctor.doctorappointment.patient_profile.PatientProfileActivity;
+import com.doctorappointment.doctor.doctorappointment.patient_sign_up.PatientSignUpPojo;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 
@@ -35,8 +43,7 @@ public class PatientHomeActivity extends AppCompatActivity {
     private ArrayList<PatientHomeModel> arrayList;
     private FirebaseAuth.AuthStateListener authListener;
     private FirebaseAuth auth;
-
-
+    private DatabaseReference reference;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,6 +62,10 @@ public class PatientHomeActivity extends AppCompatActivity {
         ActionBar actionbar = getSupportActionBar();
         actionbar.setDisplayHomeAsUpEnabled(true);
         actionbar.setHomeAsUpIndicator(R.drawable.ic_menu_black_24dp);
+
+        reference = FirebaseDatabase.getInstance().getReference("User");
+        Bundle bundle=getIntent().getExtras();
+        final String mail= bundle.getString("docEmail");
 
         auth = FirebaseAuth.getInstance();
         final FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
@@ -114,7 +125,8 @@ public class PatientHomeActivity extends AppCompatActivity {
 //                                return true;
 
                             case R.id.nav_patient_profile:
-                                startActivity(new Intent(PatientHomeActivity.this, PatientProfileActivity.class));
+                                startActivity(new Intent(PatientHomeActivity.this, PatientProfileActivity.class)
+                                        .putExtra("docMail",mail));
                                 mDrawerLayout.closeDrawers();
                                 return true;
 
@@ -129,9 +141,16 @@ public class PatientHomeActivity extends AppCompatActivity {
 //                                return true;
 
                             case R.id.nav_Logout:
+                                final ProgressDialog dialog=new ProgressDialog(PatientHomeActivity.this);
+                                dialog.setMessage("Loading.........");
+                                dialog.setCancelable(false);
+                                dialog.setCanceledOnTouchOutside(true);
+                                dialog.show();
+
                                 Toast.makeText(PatientHomeActivity.this, "Log Out", Toast.LENGTH_SHORT).show();
                                 mDrawerLayout.closeDrawers();
                                 signOut();
+                                dialog.dismiss();
 //                                startActivity(new Intent(PatientHomeActivity.this, LoginActivity.class));
 //                                finish();
                                 return true;
@@ -144,9 +163,33 @@ public class PatientHomeActivity extends AppCompatActivity {
 
         View headerView = navigationView.getHeaderView(0);
         CircleImageView img_profile_nav = headerView.findViewById(R.id.img_profile_nav);
-//        Bundle bundle = getIntent().getExtras();
-//        user_Name = bundle.getString("UserId");
-//        navheader_textview.setText(user_Name);
+        final TextView navhead_patient_name = headerView.findViewById(R.id.navhead_patient_name);
+        final TextView navhead_patient_email = headerView.findViewById(R.id.navhead_patient_email);
+
+
+        reference.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+
+                for (DataSnapshot postSnapshot : dataSnapshot.getChildren()) {
+                    PatientSignUpPojo pojoSignUp =postSnapshot.getValue(PatientSignUpPojo.class);
+
+                    if (pojoSignUp.getEmail().equals(mail)) {
+
+                        navhead_patient_name.setText(pojoSignUp.getUserName());
+                        navhead_patient_email.setText(pojoSignUp.getEmail());
+
+                    }
+
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
 
 
         PatientHomeAdapter homeAdapter = new PatientHomeAdapter(getHome(),PatientHomeActivity.this);
@@ -216,8 +259,12 @@ public class PatientHomeActivity extends AppCompatActivity {
     }
     private void signOut() {
 //        progressBar_MainActivity.setVisibility(View.GONE);
+
+
+
         auth.signOut();
         startActivity(new Intent(PatientHomeActivity.this,LoginActivity.class));
+//        dialog.dismiss();
         finish();
 
 

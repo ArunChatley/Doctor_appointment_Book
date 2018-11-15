@@ -35,7 +35,7 @@
         android:id="@+id/navhead_doctor_email"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="DoctorMail123@gmail.com"
+        android:text="DoctorMail@gmail.com"
         android:layout_marginLeft="@dimen/activity_horizontal_margin"
         android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
 

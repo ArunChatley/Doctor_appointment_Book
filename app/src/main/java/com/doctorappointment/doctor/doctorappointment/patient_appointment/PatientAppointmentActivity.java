@@ -49,11 +49,6 @@ public class PatientAppointmentActivity extends AppCompatActivity {
 
         MyAppointmentList();
 
-//        AppointmentAdapter appointmentAdapter=new AppointmentAdapter(MyAppointmentList(),PatientAppointmentActivity.this);
-//        appointment_recycle_view.setLayoutManager(new LinearLayoutManager(PatientAppointmentActivity.this,
-//                LinearLayout.VERTICAL, false));
-//        appointment_recycle_view.setAdapter(appointmentAdapter);
-
     }
 
     private void MyAppointmentList() {
@@ -85,7 +80,6 @@ public class PatientAppointmentActivity extends AppCompatActivity {
         });
 
     }
-
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {

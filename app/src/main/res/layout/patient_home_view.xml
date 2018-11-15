@@ -163,6 +163,7 @@
         android:text="Share"
         android:layout_marginLeft="8dp"
         android:textSize="18sp"
+        android:visibility="gone"
         android:textColor="@color/md_grey_600"/>
 
     </LinearLayout>

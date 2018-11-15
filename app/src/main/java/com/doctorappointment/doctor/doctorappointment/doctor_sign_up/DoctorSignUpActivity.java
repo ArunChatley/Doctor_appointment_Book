@@ -1,5 +1,6 @@
 package com.doctorappointment.doctor.doctorappointment.doctor_sign_up;
 
+import android.app.ProgressDialog;
 import android.content.Intent;
 import android.support.annotation.NonNull;
 import android.support.design.widget.TextInputEditText;
@@ -41,6 +42,7 @@ public class DoctorSignUpActivity extends AppCompatActivity {
     private String name, contact, email, qualification, specialze, city, state, password;
     private FirebaseDatabase database;
     private DatabaseReference reference;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,20 +99,26 @@ public class DoctorSignUpActivity extends AppCompatActivity {
         password = reg_doc_password.getText().toString();
 
         awesomeValidation.addValidation(DoctorSignUpActivity.this, R.id.reg_doc_name, "^[A-Za-z\\s]{1,}[\\.]{0,1}[A-Za-z\\s]{0,}$", R.string.nameerror);
-        awesomeValidation.addValidation(DoctorSignUpActivity.this, R.id.reg_qualification, "^[A-Za-z\\s]{1,}[\\.]{0,1}[A-Za-z\\s]{0,}$", R.string.qualification);
-        awesomeValidation.addValidation(DoctorSignUpActivity.this, R.id.reg_specialze, "^[A-Za-z\\s]{1,}[\\.]{0,1}[A-Za-z\\s]{0,}$", R.string.specialze);
+        awesomeValidation.addValidation(DoctorSignUpActivity.this, R.id.reg_qualification, "^[a-zA-Z]+(?:[\\s-][a-zA-Z]+)*$", R.string.qualification);
+        awesomeValidation.addValidation(DoctorSignUpActivity.this, R.id.reg_specialze, "^[a-zA-Z]+(?:[\\s-][a-zA-Z]+)*$", R.string.specialze);
         awesomeValidation.addValidation(DoctorSignUpActivity.this, R.id.reg_doc_city, "^[A-Za-z\\s]{1,}[\\.]{0,1}[A-Za-z\\s]{0,}$", R.string.city_name);
-        awesomeValidation.addValidation(DoctorSignUpActivity.this, R.id.reg_doc_state, "^[A-Za-z\\s]{1,}[\\.]{0,1}[A-Za-z\\s]{0,}$", R.string.state);
+        awesomeValidation.addValidation(DoctorSignUpActivity.this, R.id.reg_doc_state, "^[a-zA-Z]+(?:[\\s-][a-zA-Z]+)*$", R.string.state);
         awesomeValidation.addValidation(DoctorSignUpActivity.this, R.id.reg_doc_email, Patterns.EMAIL_ADDRESS, R.string.emailerror);
         awesomeValidation.addValidation(DoctorSignUpActivity.this, R.id.reg_doc_contact, "^[2-9]{2}[0-9]{8}$", R.string.mobileerror);
 
         if (awesomeValidation.validate() && !password.isEmpty()) {
+
+            final ProgressDialog dialog=new ProgressDialog(this);
+            dialog.setMessage("Loading.........");
+            dialog.setCancelable(false);
+            dialog.setCanceledOnTouchOutside(true);
+            dialog.show();
             //create user
             auth.createUserWithEmailAndPassword(email, password)
                     .addOnCompleteListener(DoctorSignUpActivity.this, new OnCompleteListener<AuthResult>() {
                         @Override
                         public void onComplete(@NonNull Task<AuthResult> task) {
-                            Toast.makeText(DoctorSignUpActivity.this, "createUserWithEmail:onComplete:" + task.isSuccessful(), Toast.LENGTH_SHORT).show();
+//                            Toast.makeText(DoctorSignUpActivity.this, "createUserWithEmail:onComplete:" + task.isSuccessful(), Toast.LENGTH_SHORT).show();
 //                            progressBar.setVisibility(View.GONE);
                             // If sign in fails, display a message to the user. If sign in succeeds
                             // the auth state listener will be notified and logic to handle the
@@ -118,6 +126,7 @@ public class DoctorSignUpActivity extends AppCompatActivity {
                             if (!task.isSuccessful()) {
                                 Toast.makeText(DoctorSignUpActivity.this, "Authentication failed." + task.getException(),
                                         Toast.LENGTH_SHORT).show();
+                                dialog.dismiss();
                             } else {
 
                                 DoctorPojoSignUp pojo=new DoctorPojoSignUp(name,contact
@@ -125,7 +134,19 @@ public class DoctorSignUpActivity extends AppCompatActivity {
                                 String Id=reference.push().getKey();
 
                                 reference.child(Id).setValue(pojo);
-                                startActivity(new Intent(DoctorSignUpActivity.this, DoctorHomeActivity.class));
+    startActivity(new Intent(DoctorSignUpActivity.this, DoctorHomeActivity.class)
+    .putExtra("docEmail",email));
+
+
+                                reg_doc_name.setText("");
+                                reg_doc_contact.setText("");
+                                reg_doc_email.setText("");
+                                reg_qualification.setText("");
+                                reg_specialze.setText("");
+                                reg_doc_city.setText("");
+                                reg_doc_state.setText("");
+                                reg_doc_password.setText("");
+                                dialog.dismiss();
                                 finish();
                             }
                         }
@@ -134,6 +155,7 @@ public class DoctorSignUpActivity extends AppCompatActivity {
             Toast.makeText(DoctorSignUpActivity.this, "Registered Sucessfully", Toast.LENGTH_SHORT).show();
         }else if (awesomeValidation.validate() && password.isEmpty()){
             Toast.makeText(this, "Enter a valid password", Toast.LENGTH_SHORT).show();
+
         }
     }
 }

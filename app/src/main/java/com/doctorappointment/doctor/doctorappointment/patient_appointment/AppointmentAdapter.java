@@ -29,15 +29,15 @@ public class AppointmentAdapter extends RecyclerView.Adapter<AppointmentAdapter.
     public AppointmentAdapter(ArrayList<AppointmentModel> arrayList, Context context) {
         this.arrayList = arrayList;
         this.context = context;
-        this.layoutInflater =LayoutInflater.from(context);
+        this.layoutInflater = LayoutInflater.from(context);
     }
 
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
 
-        View view=layoutInflater.inflate(R.layout.appointment_book_view,null,false);
-        AppointmentAdapter.MyViewHolder myViewHolder=new AppointmentAdapter.MyViewHolder(view);
+        View view = layoutInflater.inflate(R.layout.appointment_book_view, null, false);
+        AppointmentAdapter.MyViewHolder myViewHolder = new AppointmentAdapter.MyViewHolder(view);
         return myViewHolder;
     }
 
@@ -53,7 +53,7 @@ public class AppointmentAdapter extends RecyclerView.Adapter<AppointmentAdapter.
             @Override
             public void onClick(View view) {
 
-                aBuilder=new AlertDialog.Builder(context,R.style.AlertDialogStyle);
+                aBuilder = new AlertDialog.Builder(context, R.style.AlertDialogStyle);
                 aBuilder.setMessage("This call is for appointment-realated enquiries.Do you want to proceed with the call?");
                 aBuilder.setCancelable(false);
                 aBuilder.setPositiveButton("YES", new DialogInterface.OnClickListener() {
@@ -78,7 +78,7 @@ public class AppointmentAdapter extends RecyclerView.Adapter<AppointmentAdapter.
             @Override
             public void onClick(View view) {
 
-                aBuilder=new AlertDialog.Builder(context,R.style.AlertDialogStyle);
+                aBuilder = new AlertDialog.Builder(context, R.style.AlertDialogStyle);
                 aBuilder.setMessage("Do you really want to book appointment then proceed");
                 aBuilder.setCancelable(false);
                 aBuilder.setPositiveButton("Book", new DialogInterface.OnClickListener() {
@@ -97,7 +97,6 @@ public class AppointmentAdapter extends RecyclerView.Adapter<AppointmentAdapter.
 
             }
         });
-
     }
 
     @Override
@@ -105,22 +104,22 @@ public class AppointmentAdapter extends RecyclerView.Adapter<AppointmentAdapter.
         return arrayList.size();
     }
 
-    class MyViewHolder extends RecyclerView.ViewHolder{
+    class MyViewHolder extends RecyclerView.ViewHolder {
 
         ImageView imageView_appointment;
-        TextView textview_doctor_name,text_education,text_experience;
-        Button button_call,button_book;
+        TextView textview_doctor_name, text_education, text_experience;
+        Button button_call, button_book;
 
 
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            imageView_appointment=itemView.findViewById(R.id.imageView_appointment);
-            textview_doctor_name=itemView.findViewById(R.id.textview_doctor_name);
-            text_education=itemView.findViewById(R.id.text_education);
-            text_experience=itemView.findViewById(R.id.text_experience);
-            button_call=itemView.findViewById(R.id.button_call);
-            button_book=itemView.findViewById(R.id.button_book);
+            imageView_appointment = itemView.findViewById(R.id.imageView_appointment);
+            textview_doctor_name = itemView.findViewById(R.id.textview_doctor_name);
+            text_education = itemView.findViewById(R.id.text_education);
+            text_experience = itemView.findViewById(R.id.text_experience);
+            button_call = itemView.findViewById(R.id.button_call);
+            button_book = itemView.findViewById(R.id.button_book);
         }
     }
 }

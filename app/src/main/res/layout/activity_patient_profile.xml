@@ -65,7 +65,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-light"
-                android:text="Patient Name"
+                android:text=""
                 android:textColor="@android:color/black"
                 android:textSize="30sp" />
 
@@ -74,7 +74,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-light"
-                android:text="patientemail@gmail.com"
+                android:text=""
                 android:textColor="@color/md_black_1000"
                 android:textSize="20sp" />
         </LinearLayout>
@@ -104,8 +104,7 @@
             android:layout_margin="5dp"
             android:textColor="@color/md_grey_700"
             android:textColorHint="@color/md_grey_700"
-            android:hint="9876543210"
-            android:textAlignment="center"
+            android:hint=""
             android:maxLength="10"
             android:maxLines="1"
             android:inputType="phone" />
@@ -133,7 +132,7 @@
             android:textSize="20dp"
             android:layout_margin="5dp"
             android:textColorHint="@color/md_grey_700"
-            android:hint="26"
+            android:hint=""
             android:layout_marginLeft="4dp"
             android:maxLength="3"
             android:textColor="@color/md_grey_700"
@@ -164,7 +163,7 @@
             android:layout_margin="5dp"
             android:textColor="@color/md_grey_700"
             android:textColorHint="@color/md_grey_700"
-            android:hint="Delhi"
+            android:hint=""
             android:maxLength="18"
             android:maxLines="1"
             android:inputType="phone" />
@@ -193,7 +192,7 @@
             android:layout_margin="5dp"
             android:textColor="@color/md_grey_700"
             android:textColorHint="@color/md_grey_700"
-            android:hint="Delhi"
+            android:hint=""
             android:maxLength="18"
             android:maxLines="1"
             android:inputType="phone" />

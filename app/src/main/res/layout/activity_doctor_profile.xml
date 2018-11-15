@@ -63,7 +63,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-light"
-                        android:text="Doctor Name"
+                        android:text=" "
                         android:textColor="@android:color/black"
                         android:textSize="30sp" />
 
@@ -72,7 +72,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-light"
-                        android:text="doctormail@gmail.com"
+                        android:text=""
                         android:textColor="@color/md_black_1000"
                         android:textSize="20sp" />
                 </LinearLayout>
@@ -99,11 +99,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="5dp"
-                    android:hint="9876543210"
+                    android:hint=""
                     android:inputType="phone"
                     android:maxLength="10"
                     android:maxLines="1"
-                    android:textAlignment="center"
                     android:textColor="@color/md_grey_700"
                     android:textColorHint="@color/md_grey_700"
                     android:textSize="20dp" />
@@ -130,7 +129,7 @@
                     android:layout_height="wrap_content"
                     android:layout_margin="5dp"
                     android:layout_marginLeft="4dp"
-                    android:hint="MBBS(Hons)M.D."
+                    android:hint=""
                     android:maxLength="15"
                     android:textColor="@color/md_grey_700"
                     android:textColorHint="@color/md_grey_700"
@@ -157,8 +156,9 @@
                     android:id="@+id/textView_Specialize"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:hint="Homeopath-Specializes in treatment of Dengue Fever"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginRight="5dp"
+                    android:hint=""
                     android:textColor="@color/md_grey_700"
                     android:textColorHint="@color/md_grey_700"
                     android:textSize="20dp" />
@@ -184,7 +184,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="5dp"
-                    android:hint="Delhi"
+                    android:hint=""
                     android:textColor="@color/md_grey_700"
                     android:textColorHint="@color/md_grey_700"
                     android:textSize="20dp" />

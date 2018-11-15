@@ -1,5 +1,6 @@
 package com.doctorappointment.doctor.doctorappointment.login_page;
 
+import android.app.ProgressDialog;
 import android.content.Intent;
 import android.support.annotation.NonNull;
 import android.support.v7.app.AppCompatActivity;
@@ -70,17 +71,6 @@ public class LoginActivity extends AppCompatActivity {
         });
 
 
-//
-//            if (email_str.isEmpty()) {
-//
-//                email_et.setError("Please Enter Valid Email");
-//            } else if (pass_str.isEmpty()) {
-//
-//                pass_et.setError("Please Enter Valid Password");
-//            } else {
-//                if (!email_str.isEmpty() && !pass_str.isEmpty()) {
-//
-//                           }
 
         signup_textView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -111,6 +101,11 @@ public class LoginActivity extends AppCompatActivity {
 
             if (awesomeValidation.validate() && !password_str.isEmpty()) {
 
+               final ProgressDialog dialog=new ProgressDialog(this);
+               dialog.setMessage("Loading.........");
+                dialog.setCancelable(false);
+                dialog.setCanceledOnTouchOutside(true);
+                dialog.show();
 
 //authenticate user
                 auth.signInWithEmailAndPassword(email_str, password_str)
@@ -125,13 +120,20 @@ public class LoginActivity extends AppCompatActivity {
                                     // there was an error
                                     if (password_str.length() < 6) {
                                         Toast.makeText(LoginActivity.this, "minimum password length 6 characters", Toast.LENGTH_SHORT).show();
-                                    } else {
-                                        Toast.makeText(LoginActivity.this, "Authentication failed", Toast.LENGTH_SHORT).show();                                    }
-                                } else {
-//                                    FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-//                                    String  UserId=user.getEmail().toString().trim();
 
-                                    startActivity(new Intent(LoginActivity.this, DoctorHomeActivity.class));
+                                        dialog.dismiss();
+                                    } else {
+                                        Toast.makeText(LoginActivity.this, "Authentication failed Incorrect Details", Toast.LENGTH_SHORT).show();
+
+                                        dialog.dismiss();                                    }
+                                } else {
+
+
+                                    startActivity(new Intent(LoginActivity.this, DoctorHomeActivity.class)
+                                            .putExtra("docEmail", email_str));
+                                    login_email.setText("");
+                                    login_password.setText("");
+                                    dialog.dismiss();
                                     finish();
                                 }
                             }
@@ -149,6 +151,12 @@ public class LoginActivity extends AppCompatActivity {
 
             if (awesomeValidation.validate() && !password_str.isEmpty()) {
 
+                final ProgressDialog dialog=new ProgressDialog(this);
+                dialog.setMessage("Loading.........");
+                dialog.setCancelable(false);
+                dialog.setCanceledOnTouchOutside(true);
+                dialog.show();
+
 //authenticate user
                 auth.signInWithEmailAndPassword(email_str, password_str)
                         .addOnCompleteListener(LoginActivity.this, new OnCompleteListener<AuthResult>() {
@@ -162,10 +170,17 @@ public class LoginActivity extends AppCompatActivity {
                                     // there was an error
                                     if (password_str.length() < 6) {
                                         Toast.makeText(LoginActivity.this, "minimum password length 6 characters", Toast.LENGTH_SHORT).show();
+                                        dialog.dismiss();
                                     } else {
-                                        Toast.makeText(LoginActivity.this, "Authentication failed", Toast.LENGTH_SHORT).show();                                    }
+                                        Toast.makeText(LoginActivity.this, "Authentication failed Incorrect Details", Toast.LENGTH_SHORT).show();
+                                        dialog.dismiss();
+                                    }
                                 } else {
-                                    startActivity(new Intent(LoginActivity.this, PatientHomeActivity.class));
+                                    startActivity(new Intent(LoginActivity.this, PatientHomeActivity.class).
+                                            putExtra("docEmail", email_str));
+                                    dialog.dismiss();
+                                    login_email.setText("");
+                                    login_password.setText("");
                                     finish();
                                 }
                             }
@@ -173,6 +188,7 @@ public class LoginActivity extends AppCompatActivity {
 
             } else if (awesomeValidation.validate() && password_str.isEmpty()) {
                 Toast.makeText(this, "Enter a valid password", Toast.LENGTH_SHORT).show();
+
             }
         } else {
             Toast.makeText(LoginActivity.this, "Please Select Are You Login As Doctor or Pateint", Toast.LENGTH_SHORT).show();
